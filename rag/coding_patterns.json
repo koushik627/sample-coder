@@ -1,0 +1,282 @@
+[
+  {
+    "id": "arrays-hashing",
+    "name": "Arrays and Hashing",
+    "category": "data structures",
+    "recognition": ["counting occurrences", "membership checks", "duplicates", "grouping by a key", "anagrams", "complement lookup"],
+    "strategy": "Use a set for fast membership or a dictionary for counts and value-to-index mappings. Transform each item into a canonical key when grouping equivalent items.",
+    "complexity": "Usually O(n) time and O(n) space; sorting-based solutions are often O(n log n).",
+    "pitfalls": "Check whether duplicates are allowed, whether indices must be distinct, and whether the answer depends on original order. A set alone cannot preserve multiplicity.",
+    "examples": "Two Sum, Contains Duplicate, Group Anagrams, frequency-based comparisons."
+  },
+  {
+    "id": "two-pointers",
+    "name": "Two Pointers",
+    "category": "arrays and strings",
+    "recognition": ["sorted array", "pair meeting a target", "in-place filtering", "palindrome", "opposite ends", "remove duplicates"],
+    "strategy": "Maintain two indices whose movement eliminates impossible candidates. On sorted input, move the left or right pointer according to whether the current value is too small or too large; for in-place filtering, keep a separate write position.",
+    "complexity": "Typically O(n) time and O(1) extra space.",
+    "pitfalls": "The movement rule must be justified by sorted order or another invariant. Handle crossing pointers, duplicates, and whether the interval is inclusive.",
+    "examples": "Two Sum II, Valid Palindrome, Remove Duplicates from Sorted Array, Container With Most Water."
+  },
+  {
+    "id": "sliding-window",
+    "name": "Sliding Window",
+    "category": "arrays and strings",
+    "recognition": ["contiguous subarray", "substring", "longest or shortest segment", "at most k", "fixed-size window", "running frequency"],
+    "strategy": "Track a contiguous interval with left and right boundaries and maintain only the state needed to test the interval. Expand the right boundary; shrink the left boundary while the constraint is violated or while a shorter valid answer is possible.",
+    "complexity": "Usually O(n) time because each boundary advances at most n times; state may use O(alphabet size) or O(n) space.",
+    "pitfalls": "A variable window generally needs a monotonic validity condition; negative numbers can invalidate common sum-window logic. Update the answer at the correct point and distinguish fixed from variable size.",
+    "examples": "Longest Substring Without Repeating Characters, Minimum Window Substring, maximum sum of a fixed-size subarray."
+  },
+  {
+    "id": "prefix-sums",
+    "name": "Prefix Sums and Difference Arrays",
+    "category": "arrays and range queries",
+    "recognition": ["many range-sum queries", "subarray sum equals k", "cumulative totals", "range updates", "2D rectangle sum"],
+    "strategy": "Build cumulative totals so a range sum is the difference of two prefixes. For counting subarrays with sum k, store frequencies of prior prefix sums and look for current_prefix - k. Use a difference array to represent range additions by marking boundaries.",
+    "complexity": "Preprocessing O(n), then O(1) per static range-sum query; subarray-sum counting is O(n) expected time and O(n) space.",
+    "pitfalls": "Define whether prefix[i] covers elements before or through i. Seed the frequency of prefix sum zero for subarrays starting at index zero. Use wide enough integer types where relevant.",
+    "examples": "Subarray Sum Equals K, range sum queries, range increment operations."
+  },
+  {
+    "id": "binary-search",
+    "name": "Binary Search",
+    "category": "search",
+    "recognition": ["sorted input", "first or last valid position", "minimum feasible value", "maximum feasible value", "monotonic predicate", "answer lies in a range"],
+    "strategy": "Maintain a search interval and discard half based on a monotonic condition. For answer-space search, define a predicate feasible(x) that changes from false to true (or true to false), then find its boundary.",
+    "complexity": "O(log n) predicate checks; total cost is O(log n) times the cost of one predicate evaluation.",
+    "pitfalls": "Write down the interval invariant and termination condition first. Be consistent about inclusive versus half-open bounds, avoid midpoint overflow in fixed-width languages, and verify the returned boundary.",
+    "examples": "lower bound, search in rotated sorted array, minimum capacity to ship packages, integer square root."
+  },
+  {
+    "id": "monotonic-stack",
+    "name": "Monotonic Stack",
+    "category": "stack patterns",
+    "recognition": ["next greater element", "next smaller element", "nearest warmer day", "largest rectangle", "contribution of each element"],
+    "strategy": "Keep indices in increasing or decreasing value order. When a new value violates the order, pop indices; the new index identifies the first greater or smaller boundary for each popped item.",
+    "complexity": "O(n) time because each index is pushed and popped at most once; O(n) space.",
+    "pitfalls": "Choose strict versus non-strict comparisons based on duplicate handling. Store indices when distance or range boundaries are needed. Add sentinel processing carefully for unresolved items.",
+    "examples": "Daily Temperatures, Largest Rectangle in Histogram, Next Greater Element, sum of subarray minimums."
+  },
+  {
+    "id": "stack-queue",
+    "name": "Stacks and Queues",
+    "category": "data structures",
+    "recognition": ["nested delimiters", "undo or recent history", "process in arrival order", "level order", "simulate a queue or stack"],
+    "strategy": "Use a stack for last-in-first-out dependencies and a queue for first-in-first-out processing. A deque supports efficient operations at both ends; a queue is also the natural frontier for breadth-first search.",
+    "complexity": "Core push, pop, and queue operations are O(1) amortized with standard dynamic containers.",
+    "pitfalls": "Check empty-container operations and whether the desired order is FIFO or LIFO. Avoid removing from the front of an array-backed list when that costs O(n).",
+    "examples": "Valid Parentheses, Min Stack, implement queue using stacks, breadth-first traversal."
+  },
+  {
+    "id": "linked-lists",
+    "name": "Linked Lists",
+    "category": "data structures",
+    "recognition": ["pointer rewiring", "reverse a list", "cycle detection", "middle node", "merge sorted lists"],
+    "strategy": "Use a dummy head to simplify changes near the first node. For cycle or midpoint tasks, advance slow and fast pointers at different rates. Save the next pointer before rewiring links.",
+    "complexity": "Most traversals are O(n) time; pointer-based solutions often use O(1) extra space.",
+    "pitfalls": "Handle empty and one-node lists, preserve the remainder before changing next pointers, and distinguish node identity from node value.",
+    "examples": "Reverse Linked List, Linked List Cycle, Merge Two Sorted Lists, Remove Nth Node From End."
+  },
+  {
+    "id": "trees-traversal",
+    "name": "Binary Tree Traversal",
+    "category": "trees",
+    "recognition": ["subtree property", "path from root", "level by level", "tree height", "aggregate children", "preorder inorder postorder"],
+    "strategy": "Use DFS recursion or an explicit stack for subtree computations, choosing preorder, inorder, or postorder according to when a node's value is needed. Use BFS with a queue for level-order processing. Return a well-defined summary from recursive calls.",
+    "complexity": "O(n) time to visit all nodes; O(h) DFS stack space (O(n) worst case) or O(w) BFS queue space, where h is height and w is maximum width.",
+    "pitfalls": "Consider a skewed tree and recursion depth limits. Define behavior for a null node, and avoid recomputing subtree results exponentially; pass or return summaries instead.",
+    "examples": "Maximum Depth, Diameter of Binary Tree, Level Order Traversal, Lowest Common Ancestor."
+  },
+  {
+    "id": "binary-search-tree",
+    "name": "Binary Search Trees",
+    "category": "trees",
+    "recognition": ["ordered tree", "validate BST", "kth smallest", "predecessor successor", "range query"],
+    "strategy": "Exploit the ordering invariant: values in the left subtree precede the node and values in the right subtree follow it. Inorder traversal yields sorted order; range queries can prune subtrees outside the requested bounds.",
+    "complexity": "Search and insertion are O(h), where h is tree height; balanced trees give O(log n), while an unbalanced tree can degrade to O(n).",
+    "pitfalls": "Use strict or inclusive bounds exactly as the duplicate policy requires. Validate the entire subtree using propagated lower and upper bounds, not only parent-child comparisons.",
+    "examples": "Validate Binary Search Tree, Kth Smallest Element, range sum in a BST."
+  },
+  {
+    "id": "heap-priority-queue",
+    "name": "Heaps and Priority Queues",
+    "category": "data structures",
+    "recognition": ["k largest or smallest", "repeated minimum or maximum", "merge sorted streams", "running median", "schedule by priority"],
+    "strategy": "Keep the most relevant candidates in a heap. For k largest items, a min-heap of size k discards smaller candidates; use two heaps for a running median or to merge multiple sorted sources.",
+    "complexity": "Heap insertion and removal are O(log n), peek is O(1), and building a heap is O(n). A size-k heap uses O(k) space.",
+    "pitfalls": "In Python, heapq is a min-heap; negate keys for max-heap behavior. Include a tie-breaker when payload objects are not comparable, and decide whether ties count toward k.",
+    "examples": "Kth Largest Element, Top K Frequent Elements, Merge K Sorted Lists, Find Median from Data Stream."
+  },
+  {
+    "id": "graph-bfs-dfs",
+    "name": "Graph Traversal: BFS and DFS",
+    "category": "graphs",
+    "recognition": ["reachability", "connected components", "shortest path in an unweighted graph", "grid regions", "cycle detection"],
+    "strategy": "Represent adjacency explicitly or generate neighbors on demand for grids. Mark vertices visited when adding them to the frontier. BFS explores by distance and finds shortest paths in unweighted graphs; DFS explores components and supports structural reasoning.",
+    "complexity": "O(V + E) time and O(V) auxiliary space for adjacency-list graphs; grid traversal is O(rows * columns).",
+    "pitfalls": "Mark visited at enqueue or push time to avoid duplicate work. Account for disconnected components, directed versus undirected edges, and grid bounds.",
+    "examples": "Number of Islands, clone graph, shortest path in an unweighted graph, flood fill."
+  },
+  {
+    "id": "topological-sort",
+    "name": "Topological Sort and DAGs",
+    "category": "graphs",
+    "recognition": ["prerequisites", "dependency ordering", "course schedule", "directed acyclic graph", "build order"],
+    "strategy": "Use Kahn's algorithm: count indegrees, enqueue every zero-indegree vertex, then remove outgoing edges. Alternatively use DFS postorder with three-state cycle detection. A topological order exists only if the directed graph has no cycle.",
+    "complexity": "O(V + E) time and O(V) space.",
+    "pitfalls": "If fewer than V nodes are emitted, a cycle exists. Preserve edge direction correctly and handle duplicate prerequisite edges consistently in indegree accounting.",
+    "examples": "Course Schedule, Course Schedule II, build systems, alien dictionary."
+  },
+  {
+    "id": "shortest-paths",
+    "name": "Shortest Paths",
+    "category": "graphs",
+    "recognition": ["minimum travel cost", "weighted edges", "distance from a source", "nonnegative weights", "negative edges"],
+    "strategy": "Use BFS for unweighted edges, Dijkstra's algorithm for nonnegative weights, and Bellman-Ford when negative edges may occur. For all-pairs distances on small graphs, Floyd-Warshall may be appropriate.",
+    "complexity": "BFS O(V + E); Dijkstra O((V + E) log V) with a binary heap; Bellman-Ford O(VE); Floyd-Warshall O(V^3).",
+    "pitfalls": "Dijkstra is not valid with negative edge weights. Ignore stale heap entries, use a safe infinity value, and distinguish unreachable nodes from large finite distances.",
+    "examples": "Network Delay Time, path with minimum cost, cheapest flights with a stop limit."
+  },
+  {
+    "id": "union-find",
+    "name": "Disjoint Set Union (Union-Find)",
+    "category": "graphs and connectivity",
+    "recognition": ["repeatedly merge groups", "merging edges", "count connected components", "connectivity after edge additions", "cycle in an undirected graph", "number of components"],
+    "strategy": "Maintain a representative for each component. Find locates the representative; union merges two components. Use path compression and union by size or rank to keep operations nearly constant amortized time.",
+    "complexity": "O(alpha(n)) amortized per operation, where alpha is the inverse Ackermann function; O(n) space.",
+    "pitfalls": "Decrement the component count only when two distinct roots are merged. For edge-removal or fully dynamic connectivity, basic DSU is insufficient without additional techniques.",
+    "examples": "Number of Connected Components, Redundant Connection, Kruskal minimum spanning tree."
+  },
+  {
+    "id": "greedy",
+    "name": "Greedy Algorithms",
+    "category": "optimization",
+    "recognition": ["choose a locally best option", "maximize number of compatible activities", "minimum resources", "interval scheduling", "exchange argument"],
+    "strategy": "Choose the locally optimal action only after establishing why it can belong to a global optimum. Common proofs use an exchange argument, a cut property, or a stays-ahead invariant. Sort by the key justified by the proof.",
+    "complexity": "Often O(n log n) for sorting plus O(n) scanning; varies by data structure.",
+    "pitfalls": "A plausible local choice is not a proof. Test counterexamples involving ties, nested intervals, and choices that block future options; do not use greedy where decisions have interacting future costs without justification.",
+    "examples": "Interval scheduling by earliest finish, minimum number of platforms, Huffman coding, Kruskal's algorithm."
+  },
+  {
+    "id": "intervals",
+    "name": "Intervals",
+    "category": "arrays and greedy",
+    "recognition": ["overlapping ranges", "merge meetings", "minimum removals", "resource allocation", "events with start and end times"],
+    "strategy": "Sort intervals by start to merge overlaps, or by end when selecting the maximum compatible set. For sweep-line counts, turn starts and ends into events and process them in the order required by endpoint inclusivity.",
+    "complexity": "Usually O(n log n) time from sorting and O(n) output or auxiliary space.",
+    "pitfalls": "Clarify whether touching endpoints overlap, whether intervals are closed or half-open, and whether zero-length intervals are possible. Preserve the correct endpoint when merging.",
+    "examples": "Merge Intervals, Non-overlapping Intervals, Meeting Rooms, minimum number of rooms."
+  },
+  {
+    "id": "dynamic-programming-intro",
+    "name": "Dynamic Programming: Foundations",
+    "category": "dynamic programming",
+    "recognition": ["optimal substructure", "overlapping subproblems", "count ways", "minimum or maximum over choices", "state depends on smaller states"],
+    "strategy": "Define a state that captures all information needed for future decisions, write a recurrence from smaller states, set base cases, then choose memoized recursion or bottom-up order. Optimize space only after the recurrence is correct.",
+    "complexity": "Number of states multiplied by work per state. State dimensions determine memory use.",
+    "pitfalls": "A state that omits relevant history is incorrect. Check recurrence transitions, base cases, iteration order, unreachable states, and whether choices may be reused.",
+    "examples": "Climbing Stairs, House Robber, coin change, minimum path sum."
+  },
+  {
+    "id": "dynamic-programming-knapsack",
+    "name": "Dynamic Programming: Knapsack and Subset Sum",
+    "category": "dynamic programming",
+    "recognition": ["choose or skip each item", "capacity limit", "target sum subset", "each item used once", "unbounded item reuse"],
+    "strategy": "Define dp over processed items and capacity or sum. For 0/1 items, iterate capacity downward in a one-dimensional table so an item is not reused; for unbounded reuse, iterate upward when the recurrence allows repeated use.",
+    "complexity": "Typical O(nW) time and O(W) space, where W is capacity or target; this is pseudo-polynomial, not polynomial in the bit length of W.",
+    "pitfalls": "Loop direction distinguishes 0/1 from unbounded reuse. Decide whether dp represents exact sum or at-most capacity, initialize unreachable states correctly, and account for zero-weight items.",
+    "examples": "0/1 Knapsack, Partition Equal Subset Sum, Coin Change, Target Sum."
+  },
+  {
+    "id": "dynamic-programming-sequences",
+    "name": "Dynamic Programming: Strings and Sequences",
+    "category": "dynamic programming",
+    "recognition": ["longest common subsequence", "edit operations", "subsequence matching", "palindromic substring or subsequence", "two sequence indices"],
+    "strategy": "Use a state indexed by prefixes or positions in one or two sequences. Decide whether transitions consume a character, skip it, or match it; for substring problems, contiguous-match states often reset when characters differ.",
+    "complexity": "Usually O(nm) time for two sequences and O(nm) space, often reducible to O(min(n,m)) when only adjacent rows are needed.",
+    "pitfalls": "Distinguish substring (contiguous) from subsequence. Align table indices with prefix lengths, and preserve the previous row or diagonal before space optimization.",
+    "examples": "Longest Common Subsequence, Edit Distance, Longest Palindromic Subsequence, distinct subsequences."
+  },
+  {
+    "id": "dynamic-programming-intervals",
+    "name": "Interval Dynamic Programming",
+    "category": "dynamic programming",
+    "recognition": ["strange printer", "minimum turns to print a string", "print one repeated character over an interval", "later prints overwrite earlier characters", "substring interval dynamic programming", "combine equal characters across an interval"],
+    "strategy": "Define dp[left][right] for the minimum cost or turns on a substring. For Strange Printer, start with dp[left + 1][right] + 1; for each matching character s[k] == s[left], consider dp[left + 1][k - 1] + dp[k][right], treating an empty interval as zero. Matching characters let one print serve both positions, while intervening turns can overwrite the middle.",
+    "complexity": "The Strange Printer recurrence takes O(n^3) time and O(n^2) space, which is suitable for n <= 100.",
+    "pitfalls": "A prefix-only DP that requires each final substring to be monochromatic misses overlapping operations. Define empty-interval and single-character bases, iterate intervals in increasing length, and only merge positions whose target characters match.",
+    "examples": "Strange Printer (minimum turns to print a string with overwrite operations), Burst Balloons, Matrix Chain Multiplication."
+  },
+  {
+    "id": "backtracking",
+    "name": "Backtracking and Search",
+    "category": "recursion and search",
+    "recognition": ["enumerate all valid configurations", "permutations or combinations", "constraint satisfaction", "choose explore undo", "pruning partial candidates"],
+    "strategy": "Represent a partial solution, choose one candidate, recurse, then undo the change. Prune a branch as soon as it cannot lead to a valid answer. Sort or track used choices when needed to avoid duplicate outputs.",
+    "complexity": "Often exponential, such as O(2^n) subsets or O(n!) permutations; pruning helps in practice but may not improve worst-case complexity.",
+    "pitfalls": "Undo every mutation, prevent duplicate branches, and confirm whether the output needs all answers, one answer, or a count. Check recursion depth and input-size feasibility.",
+    "examples": "Subsets, Permutations, Combination Sum, N-Queens, Sudoku solver."
+  },
+  {
+    "id": "tries",
+    "name": "Tries (Prefix Trees)",
+    "category": "strings and data structures",
+    "recognition": ["many prefix queries", "dictionary of words", "autocomplete", "word search with shared prefixes", "longest common prefix"],
+    "strategy": "Store one edge per character from each node and mark terminal words. Walk the trie character by character; shared prefixes share storage and search work.",
+    "complexity": "O(L) per insert or lookup for word length L; space is proportional to the total number of stored characters in the worst case.",
+    "pitfalls": "A node can be both a complete word and a prefix of a longer word. Choose a child representation appropriate to the alphabet and account for memory overhead.",
+    "examples": "Implement Trie, Word Search II, prefix dictionary, autocomplete."
+  },
+  {
+    "id": "bit-manipulation",
+    "name": "Bit Manipulation",
+    "category": "numeric techniques",
+    "recognition": ["parity", "power of two", "subset masks", "single unique value", "compact state", "bitwise constraints"],
+    "strategy": "Use AND, OR, XOR, shifts, and masks to inspect or update binary state. XOR cancels pairs; x & (x - 1) clears the lowest set bit; a mask can represent a subset when the universe is small.",
+    "complexity": "Often O(1) per fixed-width operation; subset enumeration over n bits is O(2^n).",
+    "pitfalls": "Language integer width and signed shifts differ. Parenthesize expressions, mask off unwanted bits when needed, and avoid assuming negative-number representation is portable.",
+    "examples": "Single Number, counting set bits, power-of-two test, subset enumeration with bitmasks."
+  },
+  {
+    "id": "range-query-trees",
+    "name": "Fenwick and Segment Trees",
+    "category": "range queries",
+    "recognition": ["point updates with range queries", "range minimum or sum", "dynamic prefix sums", "coordinate-compressed values"],
+    "strategy": "Use a Fenwick tree for point updates and prefix aggregates with an invertible operation such as sum. Use a segment tree for more general associative range queries, custom merges, or range updates with lazy propagation.",
+    "complexity": "Typically O(log n) per update and query, with O(n) space.",
+    "pitfalls": "Define whether indices are zero- or one-based. A Fenwick tree is not a general replacement for every range operation; lazy propagation requires carefully composing pending updates.",
+    "examples": "Dynamic range sum, inversion counting, range minimum query, interval updates with lazy propagation."
+  },
+  {
+    "id": "string-matching",
+    "name": "String Matching and Prefix Functions",
+    "category": "strings and algorithms",
+    "recognition": ["find pattern occurrences", "repeated prefix and suffix", "periodic string", "avoid rescanning text", "many pattern searches"],
+    "strategy": "For a single pattern, KMP uses a prefix-function table to reuse matched-prefix information after a mismatch. For multiple patterns, consider a trie-based automaton such as Aho-Corasick; for small inputs, a direct scan may be clearer.",
+    "complexity": "KMP preprocessing and search are O(n + m) time with O(m) space for text length n and pattern length m.",
+    "pitfalls": "Handle empty patterns according to the specification, use consistent indexing in the prefix table, and avoid resetting the match length incorrectly after a full match.",
+    "examples": "KMP substring search, repeated substring pattern, prefix-function applications, multi-pattern search."
+  },
+  {
+    "id": "math-number-theory",
+    "name": "Math and Number Theory",
+    "category": "mathematics",
+    "recognition": ["divisibility", "prime numbers", "greatest common divisor", "modular arithmetic", "counting with large values", "combinatorics"],
+    "strategy": "Use Euclid's algorithm for GCD, a sieve for many primality queries, and modular exponentiation for powers modulo m. Reduce products and sums modulo m as allowed; derive combinatorial formulas from constraints before implementing them.",
+    "complexity": "GCD is O(log min(a,b)); sieve to N is O(N log log N); modular exponentiation is O(log exponent).",
+    "pitfalls": "Modulo does not distribute over division. Check whether a modular inverse exists, handle negative residues consistently, and ensure factorial or combinatorial precomputation fits memory and modulus assumptions.",
+    "examples": "Sieve of Eratosthenes, fast power, GCD/LCM, modular combinations, inclusion-exclusion."
+  },
+  {
+    "id": "amortized-analysis",
+    "name": "Amortized Analysis and Design Patterns",
+    "category": "complexity analysis",
+    "recognition": ["operation is occasionally expensive", "dynamic array resizing", "each item processed a bounded number of times", "monotone pointer", "many queries after preprocessing"],
+    "strategy": "Analyze the total cost over a sequence of operations rather than the most expensive single operation. Aggregate analysis, accounting, or a potential function can show that occasional costly work is offset by many cheap operations.",
+    "complexity": "For example, dynamic-array append is O(1) amortized even though an individual resize costs O(n).",
+    "pitfalls": "Amortized bounds are not the same as average-case assumptions or worst-case per-operation bounds. State which sequence of operations is covered.",
+    "examples": "Dynamic array append, two-pointer scans, monotonic stack, path compression in union-find."
+  }
+]

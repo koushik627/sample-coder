@@ -1,0 +1,27 @@
+# Local environment settings and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.tox/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+
+# Build output
+build/
+dist/
+
+# Editor and OS files
+.DS_Store
+
+# Results
+sample_codes/
